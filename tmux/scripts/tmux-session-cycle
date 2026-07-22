@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# ステータスバーの表示順 (作成順 = session_id 順) でセッションを巡回する
+# (switch-client -n/-p は名前順のため、#{S:} の表示と食い違う)
+
+dir="${1:?usage: tmux-session-cycle next|prev}"
+
+current=$(tmux display-message -p '#S')
+
+sessions=()
+while IFS= read -r name; do
+    sessions+=("$name")
+done < <(
+    tmux list-sessions -F '#{session_id}:#{session_name}' |
+    sort -t: -k1.2 -n |
+    cut -d: -f2-
+)
+
+count=${#sessions[@]}
+[[ "$count" -le 1 ]] && exit 0
+
+current_idx=0
+for i in "${!sessions[@]}"; do
+    if [[ "${sessions[$i]}" == "$current" ]]; then
+        current_idx=$i
+        break
+    fi
+done
+
+if [[ "$dir" == "next" ]]; then
+    target_idx=$(( (current_idx + 1) % count ))
+else
+    target_idx=$(( (current_idx - 1 + count) % count ))
+fi
+
+tmux switch-client -t "=${sessions[$target_idx]}"

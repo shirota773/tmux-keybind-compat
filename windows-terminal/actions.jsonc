@@ -1,0 +1,11 @@
+// Windows Terminal — settings.json の "actions" 配列に追記する
+// (設定 UI 左下の「JSON ファイルを開く」から編集)
+//
+// Windows Terminal 自身のペインフォーカス移動 (Alt+矢印) を解除して tmux に渡す。
+// WT のペイン分割機能を使いたい場合は alt+up / alt+down は残してもよい
+// (tmux 側は M-u / M-i でも同じウィンドウ移動ができる)。
+
+{ "command": "unbound", "keys": "alt+left" },
+{ "command": "unbound", "keys": "alt+right" },
+{ "command": "unbound", "keys": "alt+up" },
+{ "command": "unbound", "keys": "alt+down" }

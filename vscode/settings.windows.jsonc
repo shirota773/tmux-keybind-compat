@@ -1,0 +1,17 @@
+// VSCode (Windows) — ユーザー settings.json にマージする
+// WSL 上の tmux に Alt / Ctrl+F を素通しさせる設定
+{
+  // Alt+英字 (M-h 等) がメニューバーのニーモニック (Alt+H=ヘルプ等) に奪われるのを防ぐ
+  "window.enableMenuBarMnemonics": false,
+
+  // Alt 単押しでメニューバーにフォーカスが移るのを防ぐ
+  "window.customMenuBarAltFocus": false,
+
+  // VSCode がターミナル内で横取りするキーをシェル (tmux) へ渡す
+  // ("-" プレフィックスは既定スキップリストからの除外を意味する)
+  "terminal.integrated.commandsToSkipShell": [
+    "-workbench.action.terminal.focusFind",         // Ctrl+F (tmux prefix を Ctrl+F にしている場合に必須)
+    "-workbench.action.terminal.focusNextPane",     // Alt+Right / Alt+Down
+    "-workbench.action.terminal.focusPreviousPane"  // Alt+Left / Alt+Up
+  ]
+}

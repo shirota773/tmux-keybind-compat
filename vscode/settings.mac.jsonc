@@ -1,0 +1,9 @@
+// VSCode / Antigravity など VSCode 系エディタ (macOS) — ユーザー settings.json にマージする
+{
+  // Option を Meta (Alt) として送る
+  // これが無いと Option+h が「˙」等の特殊文字入力になり、tmux に M-h が届かない
+  "terminal.integrated.macOptionIsMeta": true
+}
+
+// mac の VSCode 系は修飾キーが Cmd 中心のため、Alt+矢印 や Ctrl+F の横取りは起きない。
+// この 1 行だけでよい。
